@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from config import BASE_DIR
+from helper.config import BASE_DIR
 from routes import base, predict
 
 app = FastAPI(title="Melanoma classification")

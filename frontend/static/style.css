@@ -1,0 +1,26 @@
+:root{--bg:#eef2f4;--ink:#172a3a;--line:#9db0bd;--accent:#1f5f8b;--ok:#1d7a5a;--bad:#b0304f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101c26;--ink:#e6eef3;--line:#456072;--accent:#3b85b8;--ok:#55c29a;--bad:#ef7a95;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "Segoe UI",Tahoma,sans-serif}
+main{max-width:28rem;margin:auto;padding:2rem 1.25rem;text-align:center}
+[hidden]{display:none!important}
+.lens{display:grid;place-items:center;width:16rem;aspect-ratio:1;margin:1.5rem auto;border-radius:50%;border:10px solid var(--ink);outline:1px dashed var(--line);outline-offset:10px;overflow:hidden;cursor:pointer;position:relative}
+.lens input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.lens img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.lens:focus-within{border-color:var(--accent)}
+.check{display:block;margin-bottom:.75rem}
+input[type=text],button{box-sizing:border-box;width:100%;padding:.7rem;font:inherit;border-radius:.4rem;margin-bottom:.75rem}
+input[type=text]{border:1px solid var(--line);background:transparent;color:inherit}
+button{border:0;background:var(--accent);color:#fff;cursor:pointer}
+button:disabled{opacity:.6}
+.scale{position:relative;height:.5rem;background:linear-gradient(90deg,var(--ok),var(--bad));border-radius:1rem}
+.scale i,.scale b{position:absolute;transform:translateX(-50%)}
+.scale i{width:2px;height:1.5rem;top:-.5rem;background:var(--ink)}
+.scale b{width:1rem;height:1rem;top:-.25rem;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
+.note{font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}
+.lens.over{border-color:var(--accent)}
+.error{color:var(--bad);min-height:1.7rem;margin:0 0 .5rem}
+fieldset{border:0;padding:0;margin:0}
+fieldset label{display:block;text-align:start;font-size:.9rem}
+input[type=number]{box-sizing:border-box;width:100%;padding:.7rem;font:inherit;border:1px solid var(--line);border-radius:.4rem;background:transparent;color:inherit;margin-bottom:.75rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.server{font-size:.85rem}

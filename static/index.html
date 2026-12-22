@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص صور الجلد</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>فحص صور الآفات الجلدية</h1>
+  <p>اسحب صورة مقرّبة جوه الدايرة أو اضغط عليها.</p>
+  <p class="server" id="server"></p>
+  <form id="form">
+    <label class="lens" id="lens">
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp" aria-label="اختار صورة">
+      <img id="preview" alt="الصورة المختارة" hidden>
+      <span id="hint">اختار صورة<br><small>JPEG أو PNG أو WEBP لحد 10MB</small></span>
+    </label>
+    <label class="check"><input type="checkbox" id="custom"> استخدم موديل تاني</label>
+    <fieldset id="options" hidden disabled>
+      <label for="path">مسار الموديل</label>
+      <input type="text" id="path" value="models/best_model.pt2" dir="ltr" required pattern=".*\.pt2" title="لازم ملف .pt2">
+      <label for="threshold">حد القرار (من 0 لـ 1)</label>
+      <input type="number" id="threshold" value="0.5" min="0" max="1" step="any" dir="ltr" required>
+    </fieldset>
+    <p class="error" id="error" role="alert"></p>
+    <button id="go" disabled>حلّل الصورة</button>
+  </form>
+  <section id="result" aria-live="polite" hidden>
+    <h2 id="label"></h2>
+    <div class="scale" dir="ltr"><i id="cut"></i><b id="dot"></b></div>
+    <p id="detail"></p>
+  </section>
+  <p class="note">مشروع تعليمي ومش تشخيص طبي. أي شامة بتتغير أو بتنزف لازم دكتور جلدية يشوفها.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

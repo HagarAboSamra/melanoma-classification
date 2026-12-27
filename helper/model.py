@@ -7,7 +7,7 @@ from fastapi import HTTPException, UploadFile
 from PIL import Image
 from torchvision import transforms as T
 
-from config import BASE_DIR, get_settings
+from helper.config import BASE_DIR, get_settings
 
 
 @lru_cache(maxsize=3)

@@ -33,5 +33,5 @@ def predict(image: Image.Image = Depends(valid_image),
 @router.post("/custom", response_model=Prediction)
 def predict_custom(image: Image.Image = Depends(valid_image),
                    model_path: str = Form(..., max_length=260),
-                   threshold: float = Form(0.5, ge=0, le=1)):
+                   threshold: float = Form(0.95, ge=0, le=1)):
     return predict_image(image, valid_model_path(model_path), threshold)

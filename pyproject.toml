@@ -1,0 +1,28 @@
+[project]
+name = "melanoma-classification"
+version = "0.1.0"
+description = "Melanoma classification API (FastAPI + PyTorch, CPU)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",  # required for File() and Form()
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "pillow>=10.0",
+    "torch>=2.5",
+    "torchvision>=0.20",
+]
+
+[tool.uv]
+package = false  # an app, not an installable library
+
+# CPU-only builds of PyTorch
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }

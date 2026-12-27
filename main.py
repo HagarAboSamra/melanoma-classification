@@ -9,3 +9,10 @@ app.include_router(base.router)
 app.include_router(predict.router)
 # Mounted last so it does not shadow the API routes
 app.mount("/", StaticFiles(directory=BASE_DIR / "static", html=True))
+
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)

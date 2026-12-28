@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 
-from config import Settings, get_settings
+from helper.config import Settings, get_settings
 
 router = APIRouter(prefix="/api", tags=["base"])
 
